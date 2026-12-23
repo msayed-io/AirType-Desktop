@@ -102,14 +102,10 @@
     <sys:Double x:Key="Size.QrWindow">620</sys:Double>
     <sys:Double x:Key="Size.HeroMinHeight">0</sys:Double>
     <sys:Double x:Key="Size.TitleButton">36</sys:Double>
-    <sys:Double x:Key="Size.IndicatorWidth">52</sys:Double>
-    <sys:Double x:Key="Size.IndicatorHeight">38</sys:Double>
-    <sys:Double x:Key="Size.IndicatorBodyWidth">48</sys:Double>
-    <sys:Double x:Key="Size.IndicatorBodyHeight">34</sys:Double>
-    <sys:Double x:Key="Size.WindowWidth">1225</sys:Double>
-    <sys:Double x:Key="Size.WindowHeight">875</sys:Double>
-    <sys:Double x:Key="Size.WindowMinWidth">900</sys:Double>
-    <sys:Double x:Key="Size.WindowMinHeight">620</sys:Double>
+    <sys:Double x:Key="Size.WindowWidth">960</sys:Double>
+    <sys:Double x:Key="Size.WindowHeight">680</sys:Double>
+    <sys:Double x:Key="Size.WindowMinWidth">800</sys:Double>
+    <sys:Double x:Key="Size.WindowMinHeight">560</sys:Double>
     <sys:Double x:Key="Size.FooterHeight">88</sys:Double>
     <sys:Double x:Key="Size.LanguageButton">72</sys:Double>
     <sys:Double x:Key="Size.NavMaxWidth">640</sys:Double>
@@ -124,7 +120,6 @@
     <DropShadowEffect x:Key="Elevation.Level1" BlurRadius="10" ShadowDepth="2" Direction="270" Opacity="0.07" Color="#000000"/>
     <DropShadowEffect x:Key="Elevation.Level2" BlurRadius="18" ShadowDepth="5" Direction="270" Opacity="0.12" Color="#000000"/>
     <DropShadowEffect x:Key="Elevation.Level3" BlurRadius="34" ShadowDepth="12" Direction="270" Opacity="0.20" Color="#000000"/>
-    <DropShadowEffect x:Key="Elevation.Indicator" BlurRadius="14" ShadowDepth="3" Direction="270" Opacity="0.38" Color="#000000"/>
 
     <!-- Motion tokens: durations are plain doubles so any animation can consume them.
          Easing is a Penner curve (PowerEase with exponent 3) because WPF has no cubic ease. -->

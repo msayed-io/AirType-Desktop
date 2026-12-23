@@ -71,10 +71,4 @@
     <SolidColorBrush x:Key="PureBlackBrush" Color="#FF000000"/>
     <SolidColorBrush x:Key="FocusRingBrush" Color="#FF0A84FF"/>
 
-    <!-- Neutral, colourless fill kept for the floating pill indicator, which is not part of
-         the reference screens but is still part of the app. No coloured gradient. -->
-    <LinearGradientBrush x:Key="HeroGradient" StartPoint="0.5,0" EndPoint="0.5,1">
-        <GradientStop Color="#FF2C2C2E" Offset="0"/>
-        <GradientStop Color="#FF1C1C1E" Offset="1"/>
-    </LinearGradientBrush>
 </ResourceDictionary>

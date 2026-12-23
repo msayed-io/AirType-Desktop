@@ -90,11 +90,6 @@ public partial class MainWindow : Window
                 });
         }
 
-        if (e.PropertyName == nameof(MainViewModel.StatsText))
-        {
-            Dispatcher.BeginInvoke(_indicator.PulseActivity);
-            return;
-        }
         if (e.PropertyName != nameof(MainViewModel.State)) return;
         Dispatcher.BeginInvoke(() =>
         {
