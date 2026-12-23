@@ -3,7 +3,9 @@ using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using LiveTypeBridge.App.ViewModels;
 using WpfPoint = System.Windows.Point;
 
@@ -13,7 +15,10 @@ public partial class FloatingIndicatorWindow : Window
 {
     public event Action? Clicked;
 
-    private WpfPoint _pointerDown;
+    private readonly DispatcherTimer _backdropTimer;
+    private WpfPoint _screenPointerDown;
+    private double _windowLeftDown;
+    private double _windowTopDown;
     private bool _dragging;
     private bool _active;
     private bool _capturing;
@@ -21,8 +26,31 @@ public partial class FloatingIndicatorWindow : Window
     public FloatingIndicatorWindow()
     {
         InitializeComponent();
+        _backdropTimer = new DispatcherTimer(DispatcherPriority.Render)
+        {
+            // The capture is only 64x40 pixels; 30 FPS keeps the glass live without
+            // competing with WPF input or creating a visible window-state flicker.
+            Interval = TimeSpan.FromMilliseconds(33),
+        };
+        _backdropTimer.Tick += (_, _) => CaptureBackdrop();
         PositionBottomRight();
-        Loaded += (_, _) => CaptureBackdrop();
+        Loaded += (_, _) =>
+        {
+            CaptureBackdrop();
+            if (IsVisible) _backdropTimer.Start();
+        };
+        IsVisibleChanged += (_, _) =>
+        {
+            if (IsVisible)
+            {
+                CaptureBackdrop();
+                _backdropTimer.Start();
+            }
+            else
+            {
+                _backdropTimer.Stop();
+            }
+        };
     }
 
     public void PositionBottomRight()
@@ -90,9 +118,21 @@ public partial class FloatingIndicatorWindow : Window
     [DllImport("gdi32.dll")]
     private static extern bool DeleteObject(IntPtr hObject);
 
+    private WpfPoint GetScreenDipPoint(MouseEventArgs e)
+    {
+        var screenPoint = PointToScreen(e.GetPosition(this));
+        var transform = PresentationSource.FromVisual(this)?.CompositionTarget?.TransformFromDevice;
+        return transform?.Transform(screenPoint) ?? screenPoint;
+    }
+
     private void Orb_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
-        _pointerDown = e.GetPosition(this);
+        // Store screen coordinates and the original window position. Reading the
+        // pointer relative to a window that is already moving makes the delta collapse
+        // back toward zero and was the reason dragging stopped in the new orb.
+        _screenPointerDown = GetScreenDipPoint(e);
+        _windowLeftDown = Left;
+        _windowTopDown = Top;
         _dragging = false;
         Orb.CaptureMouse();
         Orb.SetPressed(true);
@@ -102,13 +142,13 @@ public partial class FloatingIndicatorWindow : Window
     private void Orb_MouseMove(object sender, MouseEventArgs e)
     {
         if (e.LeftButton != MouseButtonState.Pressed || !Orb.IsMouseCaptured) return;
-        var point = e.GetPosition(this);
-        var delta = point - _pointerDown;
+        var screenPoint = GetScreenDipPoint(e);
+        var delta = screenPoint - _screenPointerDown;
         if (!_dragging && (Math.Abs(delta.X) > 3 || Math.Abs(delta.Y) > 3)) _dragging = true;
         if (_dragging)
         {
-            Left += delta.X;
-            Top += delta.Y;
+            Left = _windowLeftDown + delta.X;
+            Top = _windowTopDown + delta.Y;
             CaptureBackdrop();
         }
     }
@@ -124,6 +164,8 @@ public partial class FloatingIndicatorWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        _backdropTimer.Stop();
+        if (Orb.IsMouseCaptured) Orb.ReleaseMouseCapture();
         base.OnClosed(e);
     }
 }
