@@ -168,7 +168,7 @@ public sealed class ThemeTokenTests
         Assert.Equal("48", values["Size.DeviceTile"]);
         Assert.Equal("200", values["Size.Qr"]);
         Assert.Equal("640", values["Size.ContentMax"]);
-        Assert.Equal("900", values["Size.WindowMinWidth"]);
+        Assert.Equal("800", values["Size.WindowMinWidth"]);
 
         Assert.Equal("34", values["Type.Hero"]);
         Assert.Equal("28", values["Type.Metric"]);
