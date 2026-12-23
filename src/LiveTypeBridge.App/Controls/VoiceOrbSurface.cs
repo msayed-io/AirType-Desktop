@@ -165,7 +165,10 @@ public sealed class VoiceOrbSurface : FrameworkElement
             var coverage = Math.Clamp(.5 - (Math.Abs(distance + .5) - .5), 0, 1);
             var alpha = (byte)Math.Round(255 * coverage * intensity);
             var at = (y * OrbWidth + x) * 4;
-            _rimPixels[at] = _rimPixels[at + 1] = _rimPixels[at + 2] = 255; _rimPixels[at + 3] = alpha;
+            // Pbgra32 is premultiplied: transparent pixels must not retain
+            // unassociated white RGB values that can composite as a white matte.
+            _rimPixels[at] = _rimPixels[at + 1] = _rimPixels[at + 2] = alpha;
+            _rimPixels[at + 3] = alpha;
         }
         var wb = new WriteableBitmap(OrbWidth, OrbHeight, 96, 96, PixelFormats.Pbgra32, null);
         wb.WritePixels(new Int32Rect(0, 0, OrbWidth, OrbHeight), _rimPixels, OrbWidth * 4, 0);
