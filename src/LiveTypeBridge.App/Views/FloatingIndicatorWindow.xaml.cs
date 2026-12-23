@@ -89,7 +89,7 @@ public partial class FloatingIndicatorWindow : Window
             // pixels transparent while capturing, without changing HWND state.
             Opacity = 0;
             UpdateLayout();
-            using var bitmap = new Bitmap(64, 40, PixelFormat.Format32bppPArgb);
+            using var bitmap = new Bitmap(64, 40, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
             using (var graphics = Graphics.FromImage(bitmap))
             {
                 graphics.CopyFromScreen((int)Left, (int)Top, 0, 0, bitmap.Size, CopyPixelOperation.SourceCopy);
