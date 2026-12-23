@@ -96,9 +96,9 @@ public sealed class VoiceOrbSurface : FrameworkElement
             var sy = Math.Clamp((int)Math.Round(y + dy + _backdrop.PixelHeight / 2.0), 0, _backdrop.PixelHeight - 1);
             var idx = (sy * _backdrop.PixelWidth + sx) * 4;
             var at = (y * OrbWidth + x) * 4;
-            var blue = source[idx];
-            var green = source[idx + 1];
-            var red = source[idx + 2];
+            var blue = (double)source[idx];
+            var green = (double)source[idx + 1];
+            var red = (double)source[idx + 2];
             var luma = .2126 * red + .7152 * green + .0722 * blue;
             red = luma + (red - luma) * 1.5;
             green = luma + (green - luma) * 1.5;

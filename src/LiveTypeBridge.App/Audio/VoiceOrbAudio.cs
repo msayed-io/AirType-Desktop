@@ -10,7 +10,7 @@ public sealed class VoiceOrbAudio : IDisposable
     private const int SampleRate = 44100;
     private readonly object _gate = new();
     private readonly float[] _samples = new float[FftSize];
-    private readonly float[] _noise = [-70, -70, -70, -70, -70];
+    private readonly double[] _noise = [-70, -70, -70, -70, -70];
     private WaveInEvent? _capture;
     private int _sampleCount;
     private bool _disposed;
@@ -137,7 +137,8 @@ public sealed class VoiceOrbAudio : IDisposable
         for (var i = 1; i < n; i++)
         {
             var j = 0;
-            for (var bit = n >> 1, x = i; bit > 0; bit >>= 1) { j ^= x & bit; x >>= 1; }
+            var x = i;
+            for (var bit = n >> 1; bit > 0; bit >>= 1) { j ^= x & bit; x >>= 1; }
             if (i < j) (values[i], values[j]) = (values[j], values[i]);
         }
         for (var length = 2; length <= n; length <<= 1)
