@@ -729,6 +729,9 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public string CharsCellText =>
         _lastStats is null ? "—" : _lastStats.CharsTyped.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
 
+    /// <summary>Cumulative inserted-character count used by the floating orb pulse.</summary>
+    public long CharsTypedTotal => _lastStats?.CharsTyped ?? 0;
+
     public string OpsCellText =>
         _lastStats is null ? "—" : _lastStats.OpsApplied.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
 
@@ -757,6 +760,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         Raise(nameof(LatencyCellText));
         Raise(nameof(RttCellText));
         Raise(nameof(CharsCellText));
+        Raise(nameof(CharsTypedTotal));
         Raise(nameof(OpsCellText));
         Raise(nameof(BackspacesCellText));
         Raise(nameof(InjectCellText));

@@ -4,7 +4,6 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
-using LiveTypeBridge.App.Audio;
 using LiveTypeBridge.App.ViewModels;
 using WpfPoint = System.Windows.Point;
 
@@ -14,7 +13,6 @@ public partial class FloatingIndicatorWindow : Window
 {
     public event Action? Clicked;
 
-    private readonly VoiceOrbAudio _audio = new();
     private WpfPoint _pointerDown;
     private bool _dragging;
     private bool _active;
@@ -23,8 +21,6 @@ public partial class FloatingIndicatorWindow : Window
     public FloatingIndicatorWindow()
     {
         InitializeComponent();
-        _audio.LevelsChanged += levels => Dispatcher.BeginInvoke(() => Orb.SetLevels(levels));
-        _audio.CaptureFailed += error => Dispatcher.BeginInvoke(() => Orb.SetActive(false));
         PositionBottomRight();
         Loaded += (_, _) => CaptureBackdrop();
     }
@@ -43,16 +39,15 @@ public partial class FloatingIndicatorWindow : Window
         Orb.SetActive(active);
         if (active)
         {
-            _audio.Start();
             CaptureBackdrop();
         }
         else
         {
-            _audio.Stop();
-            Orb.SetLevels([0, 0, 0, 0, 0]);
             CaptureBackdrop();
         }
     }
+
+    public void PulseActivity(long characterCount = 1) => Orb.PulseActivity(characterCount);
 
     private void CaptureBackdrop()
     {
@@ -129,7 +124,6 @@ public partial class FloatingIndicatorWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
-        _audio.Dispose();
         base.OnClosed(e);
     }
 }

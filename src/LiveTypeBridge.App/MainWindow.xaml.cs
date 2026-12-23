@@ -22,6 +22,7 @@ public partial class MainWindow : Window
     private UpdateService? _updateService;
     private bool _shutdownRequested;
     private readonly DispatcherTimer _toastTimer;
+    private long _lastOrbCharsTyped;
 
     public MainWindow(AppServices services)
     {
@@ -88,6 +89,14 @@ public partial class MainWindow : Window
                     _toastTimer.Stop();
                     _toastTimer.Start();
                 });
+        }
+
+        if (e.PropertyName == nameof(MainViewModel.CharsTypedTotal))
+        {
+            var total = _vm.CharsTypedTotal;
+            var delta = total - _lastOrbCharsTyped;
+            _lastOrbCharsTyped = total;
+            if (delta > 0) _indicator.PulseActivity(delta);
         }
 
         if (e.PropertyName != nameof(MainViewModel.State)) return;
