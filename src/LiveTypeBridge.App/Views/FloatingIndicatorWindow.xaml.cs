@@ -7,6 +7,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using LiveTypeBridge.App.Audio;
 using LiveTypeBridge.App.ViewModels;
+using WpfPoint = System.Windows.Point;
 
 namespace LiveTypeBridge.App.Views;
 
@@ -16,7 +17,7 @@ public partial class FloatingIndicatorWindow : Window
 
     private readonly VoiceOrbAudio _audio = new();
     private readonly DispatcherTimer _captureTimer;
-    private Point _pointerDown;
+    private WpfPoint _pointerDown;
     private bool _dragging;
     private bool _active;
     private bool _capturing;
